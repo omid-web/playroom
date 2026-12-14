@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Canopy</title>
+<link rel="stylesheet" href="garden.css">
+</head>
+<body>
+<div class="pond" aria-hidden="true"></div>
+<main>
+  <section class="panel">
+    <header><h1>Canopy</h1><div class="tools">
+      <button id="undo" title="Undo last plant (U)" aria-label="Undo" disabled><svg viewBox="0 0 24 24"><path d="M8 5 3 10l5 5M3 10h11a5 5 0 0 1 0 10h-4"/></svg></button>
+      <button id="audio" aria-label="Toggle sound" title="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9Z"/><path id="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path id="mute" d="m16 9 6 6m0-6-6 6"/></svg></button>
+    </div></header>
+    <div class="mission">
+      <h2>Grow a cherry tree</h2>
+      <div id="path" aria-label="Growth stages"></div>
+      <p>Plant on empty soil. Connect 3 or more of a kind to grow the next plant. <b>Diagonals don’t count.</b></p>
+    </div>
+    <div class="choices">
+      <div class="row"><label>Pick a plant</label><span id="points" aria-live="polite"></span></div>
+      <div id="hand"></div>
+    </div>
+  </section>
+  <section class="bed">
+    <div id="board" role="group" aria-label="Garden"></div>
+    <aside hidden><div class="summary"><div id="award"></div><h2></h2><p></p>
+      <button id="replay">New garden</button><button id="again">Undo move</button></div></aside>
+  </section>
+</main>
+<div id="status" class="sr" role="status"></div>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

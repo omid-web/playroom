@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>Switchyard</title>
+<style>
+* {box-sizing:border-box}
+html,body {margin:0;height:100%;overflow:hidden}
+body {display:flex;flex-direction:column;color:#273c32;background:#fff6db;font-family:ui-rounded,'Trebuchet MS',system-ui,sans-serif;user-select:none}
+header,footer,section,button {display:flex;align-items:center;justify-content:center}
+header {height:clamp(56px,10vh,80px);padding:0 4vw;gap:clamp(10px,2.8vw,44px);border-bottom:3px solid #374632;box-shadow:0 4px 0 #32271622;z-index:1}
+h1,h2 {font:900 clamp(24px,3.3vw,44px)/1 Georgia,serif;letter-spacing:-.055em;display:flex;align-items:center;gap:.28em;margin:0 auto 0 0}
+h1 svg {width:1.05em;color:#b24525}
+section {flex-direction:column;line-height:1.1;font-size:clamp(17px,2vw,26px);font-weight:900;font-variant-numeric:tabular-nums;min-width:2.2em}
+small {font:bold clamp(9px,.9vw,13px)/1.4 system-ui;text-transform:uppercase;letter-spacing:.12em;color:#675f46}
+#lives {font-size:clamp(18px,2.2vw,30px);color:#c3482d;letter-spacing:1px;white-space:nowrap}
+nav {display:flex;gap:8px}
+button {cursor:pointer;color:inherit;border:2px solid #343e30;background:#fffaf0;box-shadow:0 2px #343e30;width:40px;height:38px;border-radius:12px;font:inherit;touch-action:manipulation}
+button:hover {background:#ffe086}
+button:not(.point):active {translate:0 2px;box-shadow:none}
+svg {width:20px;fill:currentColor;flex-shrink:0}
+main {position:relative;flex:1;min-height:0;touch-action:none}
+canvas {display:block;width:100%;height:100%}
+footer {min-height:clamp(44px,8vh,64px);padding:7px 15px;text-align:center;font-size:clamp(13px,1.55vw,19px);font-weight:700;border-top:3px solid #374632}
+[hidden] {display:none!important}
+#overlay {position:absolute;inset:0;display:grid;place-items:center;background:#1c352e80}
+article {border:3px solid #374632;border-radius:20px;background:#fff6db;padding:24px;text-align:center;box-shadow:0 6px #374632}
+h2 {font-size:34px;justify-content:center}
+article button {margin:auto;width:auto;background:#ffc44b;font-weight:bold;padding-inline:28px}
+.point {position:absolute;translate:-50% -50%;opacity:0;border-radius:50%;width:max(48px,var(--size));height:max(48px,var(--size))}
+.point:focus-visible {opacity:1;background:transparent;outline:4px solid #fff}
+@media(max-width:600px),(max-height:440px){
+header{padding-inline:10px;gap:10px;height:49px}
+nav{gap:6px} nav button{width:32px;height:32px;border-radius:10px}
+h1 svg,#record{display:none}
+h1{font-size:22px}
+footer{min-height:33px;font-size:13px;line-height:1.15}
+}
+@media(max-width:360px){header{gap:5px}h1{font-size:18px}#lives{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+<h1><svg viewBox="0 0 40 40"><path d="M5 9Q5 2 20 2T35 9V27Q35 31 30 31L38 39H31L28 36H12L9 39H2L10 31Q5 31 5 27ZM9 11V19H18V11ZM22 11V19H31V11ZM9 24V28H14V24ZM26 24V28H31V24ZM16 5V8H24V5Z" fill-rule="evenodd"/></svg>Switchyard</h1>
+<section><small>Arrivals</small><span id="score">0</span></section>
+<section id="record"><small>Best</small><span id="best">0</span></section>
+<div id="lives" aria-label="3 lives">♥♥♥</div>
+<nav>
+<button id="sound" aria-label="Mute sound"><svg viewBox="0 0 24 24"><path d="M2 9H7L13 4V20L7 15H2Z"/><path id="waves" d="M16 8Q20 12 16 16M19 5Q26 12 19 19" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+<button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M5 4H10V20H5ZM14 4H19V20H14Z"/></svg></button>
+</nav>
+</header>
+<main>
+<canvas aria-label="Guide each train to its matching letter and color by pressing the gold arrows"></canvas>
+<button class="point" aria-label="Switch 1"></button><button class="point" aria-label="Switch 2"></button><button class="point" aria-label="Switch 3"></button>
+<div id="overlay" hidden><article><h2></h2><p></p><button id="go"></button></article></div>
+</main>
+<footer aria-live="polite">Tap the flashing arrow to send the red train to A.</footer>
+<script src="game.js"></script>
+</body></html>

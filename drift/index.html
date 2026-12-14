@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="icon" href="data:,">
+<title>Slipstream</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;height:100dvh;overflow:hidden;background:#170c37;color:white;user-select:none;-webkit-user-select:none;font:700 clamp(12px,1.55vw,17px)/1.25 Arial,sans-serif;letter-spacing:.04em}
+canvas,main {position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+main {pointer-events:none;text-shadow:0 2px 5px #130a2e}
+header,footer {display:flex;align-items:start;justify-content:space-between;position:absolute;width:100%;padding:clamp(14px,3vmin,32px) clamp(14px,3.6vmin,44px)}
+small {display:block;font-size:.71em;letter-spacing:.18em;text-transform:uppercase}
+strong,h1,h2 {font:1000 italic 2.1em/.98 'Arial Black',Arial,sans-serif;letter-spacing:-.045em;margin:0;text-transform:uppercase}
+h1 {transform:skew(-5deg);font-size:1.72em;margin-bottom:.25em;text-shadow:0px 3px 0px #dc3083}
+h1:before{content:"";display:inline-block;width:.65em;height:.73em;transform:skew(-17deg);margin-right:.12em;background:linear-gradient(90deg,#ff6378 23%,transparent 23% 34%,#ffad6c 34% 58%,transparent 58% 69%,#fff39d 69%)}
+em {color:#75fff7}
+#hull {position:absolute;left:50%;transform:translateX(-50%) skew(-16deg);display:flex;gap:5px;margin-top:.42em}
+#hull i {display:block;width:2em;height:.58em;border:1px solid #fffc;background:#7bfff6;box-shadow:0 0 10px #36e7ff88}
+#hull .empty {background:#412353;box-shadow:none;border-color:#895878}
+.score {text-align:right;font-variant-numeric:tabular-nums}
+footer {bottom:0;align-items:end}
+#speed{font-size:2.4em}
+#tach{display:block;transform:skew(-18deg);margin-top:.3em;width:6.6em;height:.43em;background:#52406b;mask-image:repeating-linear-gradient(to right,black 0 .4em,transparent .4em .53em)}
+#tach i {height:100%;display:block;background:linear-gradient(90deg,#00b7ee,#84fff9)}
+button {pointer-events:auto;background:#180e3aa8;color:white;border:1px solid #d5d5ff88;border-radius:50%;font:bold 17px Arial;cursor:pointer;touch-action:manipulation;height:42px;width:42px}
+button:hover {background:#5a327c}
+#hint,#bonus {text-align:center;position:absolute;bottom:3.8%;left:50%;transform:translateX(-50%);white-space:nowrap}
+#hint span {display:block;margin-top:.7em;font-size:.84em;letter-spacing:.025em}
+#hint b {color:#ff818a}
+#bonus{bottom:auto;top:14%;font-size:1.5em;text-transform:uppercase;font-style:italic;color:#86fff2}
+section {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:min(88%,370px);padding:2em;background:#130b2def;border:1px solid #b99df566;border-radius:16px;box-shadow:0 20px 100px #10062999}
+section button {height:auto;width:auto;padding:.72em 2em;border-radius:99px;border:none;background:#6ffff6;color:#151334}
+section button:hover {background:white}
+h2 {margin:.3em 0}
+@media (max-width:620px){
+  h1{font-size:1.22em} #hull i{width:1.14em} .score strong{font-size:1.5em} #speed{font-size:1.65em}
+  #hint{bottom:10%} #tach{width:5em} #hint span{font-size:1em}
+}
+@media (max-height:480px){
+  #hint{bottom:2%;font-size:11px} #hint span{margin-top:.15em} strong,#speed{font-size:1.45em}
+  #bonus{top:10%;font-size:1em} #tach{display:none}
+}
+</style>
+</head>
+<body>
+<canvas aria-label="Race through cyan gates and avoid red barricades. Use arrow keys, A or D, or drag to steer."></canvas>
+<main>
+<header>
+<div><h1>Slipstream</h1><small>Best &nbsp;<em id="best">0</em></small></div>
+<div id="hull" aria-label="3 shields"><i></i><i></i><i></i></div>
+<div class="score"><strong id="score">000000</strong><small id="chain">0 gates</small></div>
+</header>
+<footer>
+<div><strong id="speed">0</strong> <em>km/h</em><div id="tach"><i></i></div></div>
+<button id="pause" title="Pause (P)" aria-label="Pause" hidden>Ⅱ</button>
+</footer>
+<div id="hint">← &nbsp; → &nbsp; or drag to steer<span><em>Blue gates boost</em> &nbsp; • &nbsp; <b>Dodge red barriers</b></span></div>
+<div id="bonus"></div>
+<section id="dialog" hidden>
+<small id="label"></small><h2 id="title"></h2><p id="stats"></p>
+<button id="resume"></button>
+</section>
+</main>
+<script src="race.js"></script>
+</body>
+</html>

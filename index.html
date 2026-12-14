@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playroom</title>
+<link rel="icon" href="art/mark.svg">
+<link rel="stylesheet" href="shelf.css">
+<script defer src="shelf.js"></script>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.5 7.1 1-5.2 5 1.3 7-6.3-3.4-6.3 3.4 1.3-7-5.2-5 7.1-1Z"/></symbol>
+  <symbol id="pad" viewBox="0 0 24 24"><path d="M14 3H4v18h16V11M8 12 18 2l4 4-10 10-5 1Z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3 21 12 6 21Z"/></symbol>
+  <symbol id="restart" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M11 5 4 12l7 7m-7-7h17"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3h13v1"/></symbol>
+</svg>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="art/mark.svg" alt="">Playroom</a>
+    <nav>
+      <button id="filter" aria-pressed="false"><svg><use href="#star"/></svg> Shortlist <span id="count">0</span></button>
+      <button class="notes"><svg><use href="#pad"/></svg> Notes</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="heading">
+    <h1><span>Game shelf</span><svg viewBox="0 0 40 40"><path d="m7 17 3-13M18 21 32 8M23 31l13-2"/></svg></h1>
+    <span class="batch">Batch 01</span>
+  </section>
+  <section id="games"></section>
+  <section id="empty" hidden>
+    <p>Star a game to keep it on your shortlist.</p>
+    <button class="primary">Back to games</button>
+  </section>
+  <button id="all" hidden><svg><use href="#back"/></svg> All games</button>
+</main>
+<section id="player" hidden>
+  <nav>
+    <button id="return" aria-label="Back to shelf"><svg><use href="#back"/></svg> <span>Shelf</span></button>
+    <strong></strong>
+    <button id="reset" aria-label="Restart game" title="Restart game"><svg><use href="#restart"/></svg></button>
+    <button class="save" title="Shortlist"><svg><use href="#star"/></svg></button>
+    <button class="notes" aria-label="Notes"><svg><use href="#pad"/></svg><span>Notes</span></button>
+  </nav>
+  <div id="stage"></div>
+</section>
+<dialog aria-labelledby="note-title">
+  <div class="line"><h2 id="note-title">Playtest notes</h2><button id="closeNotes" aria-label="Close notes"><svg><use href="#close"/></svg></button></div>
+  <div id="fields"></div>
+  <p id="status" aria-live="polite"></p>
+  <div class="line"><span></span><button id="copyNotes" class="primary"><svg><use href="#copy"/></svg> Copy feedback</button></div>
+</dialog>
+</body>
+</html>

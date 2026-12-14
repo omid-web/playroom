@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 350">
+<defs>
+ <g id="spark"><path fill="#fff9c8" d="M0-15Q1-2 12 0Q1 1 0 15Q-1 1-12 0Q-1-2 0-15"/></g>
+ <g id="leaf" stroke="#163f32" stroke-width="5" stroke-linejoin="round">
+ <path fill="#85ce42" d="M0 0Q-84 13-96-76Q-8-86 0 0Z"/><path fill="#49a959" stroke="none" d="M-4-3Q-79 7-88-66Z"/><path stroke-linecap="round" d="M0 0-68-50"/></g>
+ <path id="floret" d="M-33-60C-39-125 39-125 33-60C88-99 126-26 65-12C130 5 91 85 41 53C64 113-24 127-25 62C-72 114-123 37-66 13C-134 0-96-83-43-49Z"/>
+ <g id="buddy" stroke="#193c30" stroke-width="5" stroke-linecap="round">
+ <use href="#floret" fill="currentColor"/>
+ <circle r="52" fill="#ffb52f"/>
+ <path fill="#ffdb43" stroke="none" d="M-48 9A49 49 0 0 1 39-29Q44 33-18 38Q-40 35-48 9"/>
+ <path d="M-23-8v10M22-8v10M-7 6Q0 16 8 6" fill="none" stroke-width="7"/>
+ <path d="M-36 10h7M28 10h7" stroke="#ff8353" stroke-width="8"/></g>
+ <g id="small"><use href="#floret" fill="#fff9cf"/><circle r="40" fill="#ffaa33"/></g>
+</defs>
+<path fill="#80debd" d="M0 0h480v350H0z"/>
+<path fill="#b8f0ca" d="M0 60Q62 36 114 102Q154 83 225 128Q265 67 339 89Q417 23 480 81V350H0Z"/>
+<path fill="#67bd68" d="M0 144Q78 102 141 217Q224 145 280 211Q342 132 387 153Q413 120 480 109V350H0Z"/>
+<path fill="#218767" d="M0 158Q34 178 45 208Q130 177 174 263Q214 187 339 232Q389 167 442 197Q448 168 480 173V350H0Z"/>
+<path fill="#165449" d="M0 235Q64 217 128 300Q243 214 389 284Q447 217 480 213V350H0Z"/>
+<g fill="#e7ff97"><circle cx="155" cy="40" r="4"/><circle cx="417" cy="156" r="5"/><circle cx="62" cy="112" r="5"/><circle cx="320" cy="63" r="4"/></g>
+<use href="#spark" x="102" y="137"/><use href="#spark" x="373" y="110"/><use href="#spark" x="170" y="84"/>
+<g stroke="#153f30" fill="none" stroke-width="19"><path d="M255 304Q211 233 245 150M245 295Q204 251 133 210M252 295Q277 230 347 225"/></g>
+<g stroke="#86c53b" fill="none" stroke-width="9"><path d="M255 304Q211 233 245 150M245 295Q204 251 133 210M252 295Q277 230 347 225"/></g>
+<use href="#leaf" transform="translate(244 276) rotate(14) scale(1.1)"/><use href="#leaf" transform="translate(250 285) scale(-1 1) rotate(-4)"/>
+<use href="#leaf" transform="translate(191 254) rotate(-31)"/><use href="#leaf" transform="translate(279 259) scale(-1 1) rotate(-31)"/>
+<use href="#buddy" color="#fffbe3" transform="translate(247 130) rotate(9)"/>
+<use href="#buddy" color="#ff8b96" transform="translate(118 222) rotate(-15) scale(.61)"/>
+<use href="#buddy" color="#ffa04a" transform="translate(365 213) rotate(11) scale(.64)"/>
+<g fill="#fc8653" stroke="#183f31" stroke-width="5"><path d="M151 302H334L320 365H166Z"/><rect x="138" y="279" width="209" height="34" rx="10" fill="#ffad68"/></g>
+<path fill="#d95b41" d="M157 316H328L326 332H160Z"/>
+<path d="M151 289h37" stroke="#ffe59d" stroke-width="6" stroke-linecap="round"/>
+<use href="#leaf" transform="translate(100 361) rotate(14) scale(1.2)"/><use href="#leaf" transform="translate(152 365) rotate(35) scale(.77)"/>
+<use href="#leaf" transform="translate(337 366) scale(-1.13 1.13) rotate(6)"/>
+<use href="#small" transform="translate(42 307) scale(.26)"/><use href="#small" transform="translate(416 295) scale(.21)"/>
+<use href="#spark" x="74" y="65"/><use href="#spark" x="450" y="244"/>
+</svg>
